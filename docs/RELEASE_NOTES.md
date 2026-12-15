@@ -1,25 +1,45 @@
-# v1.0-source — source review R2
+# TeknoSvtn OS 1.0 — Source & Engineering Documentation
 
 [English](#english) | [Türkçe](#türkçe)
 
 ## English
 
-TeknoSvtn OS 1.0 — Source release (A11.1 reference).
+TeknoSvtn OS 1.0 documents Android 7.1.2 / LineageOS 14.1 restoration for the General Mobile e-tab4 (mehmet, Exynos 4412, Mali-400). This draft shares partial source and engineering documentation, not a reproducible or installable complete ROM.
 
-Partial source-only publication of the A7 tracked kernel diff/configuration, five Android framework/camera patches, a three-file Apache Launcher Java subset and independent Apache-licensed gralloc shim source, with original documentation and sanitised historical evidence. It includes hardware/chronology, fixed-commit touched-file verification, patch configuration prerequisites, kernel generated-source origin records, three historical-data charts and two real test-pattern frames.
+### Included work
+- A7 tracked kernel diff/configuration and reference recipe, with generated/copied source origin records.
+- Five framework/camera patches: decoder dimensions/block limits, RGB565 software video conversion, YV12 failure guard, optional ColorFade and HAL1 camera selection.
+- Three Apache-licensed Launcher Java paging files as a partial diff, and independent Apache-licensed gralloc shim source.
+- English/Turkish documentation, historical numeric data, three charts, and two owner-approved real test-pattern frames.
 
-No flashable images, GApps, APK payloads, signing keys or proprietary binaries are supplied. Full ROM reproduction, complete current repository HEADs and binary corresponding-source compliance remain unproven; excluded components are documented. No-GApps build was not device-tested. This is a source review package, not an installation kit or secure maintained ROM.
+### Historical evidence
+Reports record 83/83 offline logical checks, 40/40 sleep/wake cycles, 15 videos with Lost RAM 62.6–64.4 MB, and a 918-second mixed-use run with zero crash/ANR/watchdog events and maximum SoC 67 C. The 191 CSV samples cover t=5–902 s, a 897-second sampling window. Hardware H.264 720/800p measured 30 fps; software VP8/VP9 about 30 fps. Heavy software 1080p measured 27.8 fps with a 551.7 ms maximum interval; light patterns 29.6 fps. These are finite past measurements, not new tests or a warranty.
 
-Owner scope/attribution licences and screenshot publication rights were explicitly confirmed in R2. The approved upload target is `vyslsrn/teknosvtn-os-etab4`, initially PRIVATE. This document accompanies the source repository; it is not a published GitHub Release. Public visibility and Release publication require separate approval.
+### Limits and distribution
+Five first-boot third-party ANRs and a Play background/JNI crash were observed separately; browser retention +11–16 MB exceeded the +10 MB target. Mali root defects remain behind workarounds. Android 7/WebView 119 are obsolete security baselines; no Bluetooth or encryption, no battery-life measurement. No-GApps build and recipient setup/new-account Play updates/persistence remain unverified.
+
+No ROM images, GApps, APKs, proprietary vendor binaries, signing keys, raw logs or private audit files are attached. Ambiguous device/setup-center/full Launcher assets remain excluded. Exact complete-ROM source/manifest/compiler reproduction is not claimed. Existing GPL/Apache notices remain; original documentation/summaries/charts use CC BY 4.0; screenshots retain separate publication permission.
+
+**Unpublished draft in a PRIVATE repository. Public visibility and release publication require separate owner approval.**
+
+---
 
 ## Türkçe
 
-TeknoSvtn OS 1.0 — A11.1 referanslı kısmi kaynak yayını incelemesi.
+TeknoSvtn OS 1.0, General Mobile e-tab4 (mehmet, Exynos 4412, Mali-400) için Android 7.1.2 / LineageOS 14.1 restorasyonunu belgeler. Bu taslak kısmi kaynak ve mühendislik belgelerini paylaşır; yeniden üretilebilir veya kurulabilir tam ROM değildir.
 
-Paket; A7 izlenen çekirdek farkı ve yapılandırması, beş Android çerçeve/kamera yaması, üç dosyalık Apache lisanslı Launcher Java alt kümesi ve bağımsız Apache lisanslı gralloc katmanını içerir. Özgün belgeler ve anonimleştirilmiş geçmiş test kanıtlarına; donanım/kronoloji, sabit commitlerin dokunulan dosya doğrulaması, yapılandırma ön koşulları, üretilmiş çekirdek dosyalarının kökenleri, üç tarihsel veri grafiği ve iki gerçek test deseni karesi eşlik eder.
+### Dahil çalışma
+- A7 izlenen çekirdek farkı/yapılandırması ve referans tarif; üretilmiş/kopya kaynak köken kayıtları.
+- Beş çerçeve/kamera yaması: çözücü boyut/blok sınırları, RGB565 yazılım videosu, YV12 hata koruması, isteğe bağlı ColorFade ve HAL1 kamera seçimi.
+- Kısmi fark olarak üç Apache lisanslı Launcher Java sayfalama dosyası ve bağımsız Apache lisanslı gralloc katmanı.
+- İngilizce/Türkçe belgeler, geçmiş sayısal veri, üç grafik ve sahibi tarafından onaylanmış iki gerçek test deseni karesi.
 
-Flash edilebilir ROM, GApps, APK yükleri, imza anahtarları veya tescilli ikililer içermez. Tam ROM yeniden üretimi, tüm güncel depo HEAD'leri ve ikililere karşılık gelen kaynak bütünlüğü kanıtlanmış değildir; dışarıda kalan bileşenler belgelenmiştir. Google uygulamasız derleme cihazda sınanmadı. Bu paket, belgelenmiş Android restorasyon ve mühendislik çalışmasının kısmi kaynak kapsamıdır; kurulum kiti veya güvenlik bakımı sağlanan ROM değildir.
+### Geçmiş kanıtlar
+Raporlarda 83/83 çevrimdışı mantıksal kontrol, 40/40 uyku/uyanma, 15 videoda Lost RAM 62,6–64,4 MB; 918 saniyelik karma kullanımda 0 çökme/ANR/watchdog ve en çok 67 C SoC bulunur. 191 CSV örneği 5–902. saniyeleri, yani 897 saniyelik örnekleme aralığını kapsar. Donanım H.264 720/800p 30 fps, yazılım VP8/VP9 yaklaşık 30 fps; ağır yazılım 1080p 27,8 fps ve en uzun 551,7 ms aralık, sade desen 29,6 fps ölçüldü. Bunlar sınırlı geçmiş ölçümlerdir; yeni test veya garanti değildir.
 
-Rapordaki karma kullanım süresi 918 saniyedir; 191 CSV örneği 5–902. saniyeler arasında, 897 saniyelik aralıktadır. Tarihsel testlerin sınırları, olumsuz bulgular ve teslim alan kişinin doğrulamasını bekleyen işler korunmuştur.
+### Sınırlar ve dağıtım
+Beş ilk-açılış üçüncü taraf ANR'si ve Play arka plan/JNI çökmesi ayrı gözlendi; tarayıcı belleği +11–16 MB ile +10 MB hedefini aştı. Mali kök kusurları geçici çözümlerin arkasında sürüyor. Android 7/WebView 119 eski güvenlik tabanlarıdır; Bluetooth/şifreleme yok, pil ömrü ölçülmedi. Google'sız derleme ve alıcının kurulum/yeni hesapla Play güncellemesi/kalıcılık kontrolleri doğrulanmadı.
 
-Lisans/atıf kapsamı ve ekran görüntülerinin yayın hakları R2'de onaylandı. İzinli yükleme hedefi `vyslsrn/teknosvtn-os-etab4`, başlangıç görünürlüğü PRIVATE'tır. Bu dosya kaynak deposuna eşlik eder; yayımlanmış bir GitHub Release değildir. Herkese açma ve Release yayını ayrı onay ister.
+ROM imajı, GApps, APK, tescilli üretici ikilisi, imza anahtarı, ham log ve özel denetim dosyası eklenmedi. Belirsiz cihaz/Kurulum Merkezi/tam Launcher varlıkları hariçtir. Kesin tam-ROM kaynak/manifest/derleyici yeniden üretimi iddia edilmez. Mevcut GPL/Apache bildirimleri korunur; özgün belge/özet/grafikler CC BY 4.0, ekran kareleri ayrı yayın izni kapsamındadır.
+
+**PRIVATE depoda yayımlanmamış taslak. Herkese açma ve release yayını ayrı sahip onayı ister.**
