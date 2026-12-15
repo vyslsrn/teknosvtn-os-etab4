@@ -1,3 +1,5 @@
+**English** | [Türkçe](README_TR.md)
+
 # TeknoSvtn OS 1.0 for General Mobile e-tab4
 
 Unofficial Android 7.1.2 / LineageOS 14.1 restoration work for **mehmet**, Exynos 4412, ARMv7 and Mali-400. This is a **partial source-only review package** referencing the frozen A11.1 personal build. It contains no flashable ROM or Google applications. Android 7 and the recorded WebView 119 lack current security support; data encryption is unsupported and Bluetooth does not work. Avoid sensitive use.

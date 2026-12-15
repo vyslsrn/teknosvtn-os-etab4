@@ -1,3 +1,5 @@
+[English](README.md) | **Türkçe**
+
 # General Mobile e-tab4 için TeknoSvtn OS 1.0
 
 **mehmet**, Exynos 4412, ARMv7 ve Mali-400 için LineageOS 14.1 tabanlı resmi olmayan Android 7.1.2 çalışmasıdır. Bu paket, dondurulmuş A11.1 kişisel derlemesini referans alan **kısmi kaynak inceleme paketidir**. Flash edilebilir ROM ve Google uygulamaları içermez. Android 7 ve kayıtlardaki WebView 119 güncel güvenlik desteği almaz; şifreleme desteklenmez, Bluetooth çalışmaz. Hassas kullanım önerilmez.
