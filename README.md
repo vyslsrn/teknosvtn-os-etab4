@@ -22,7 +22,7 @@ Touch, speaker and setup-center installation passed before reset. Only the langu
 
 There is no blanket project licence. Preserve [NOTICE](NOTICE), [LICENSE](LICENSE), upstream notices and component terms. Unresolved rights block affected content. This is not an official or maintained secure ROM, and is not endorsed by LineageOS, Google or General Mobile. No warranty or security maintenance is promised.
 
-For reports and contributions, see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Suggested repository/tag: `teknosvtn-os-etab4`, `v1.0-source`; no remote repository is configured. [Türkçe](README_TR.md).
+For reports and contributions, see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Suggested repository/tag: `teknosvtn-os-etab4`, `v1.0-source`; this source repository is private. [Türkçe](README_TR.md).
 
 ## Hardware and development
 
@@ -43,4 +43,4 @@ Real archived test-pattern frames, visually reviewed for identifiers; no EXIF/te
 
 ## Reproduction and review status
 
-Use the reference kernel recipe **only in a disposable source checkout, never the original working project**. Read [build instructions and open gaps](docs/BUILD.md) first. Four Android component base commits were recovered from archived metadata and matched to public upstream touched files after reversing patches; this does not establish all current repository HEADs. The twelve untracked kernel files now have identified origins: five exact shipped copies and seven generated outputs. No rebuild was performed. This remains an incomplete source-only package for full ROM reproduction, with owner licence/identity decisions recorded; no upload or release has occurred.
+Use the reference kernel recipe **only in a disposable source checkout, never the original working project**. Read [build instructions and open gaps](docs/BUILD.md) first. Four Android component base commits were recovered from archived metadata and matched to public upstream touched files after reversing patches; this does not establish all current repository HEADs. The twelve untracked kernel files now have identified origins: five exact shipped copies and seven generated outputs. No rebuild was performed. This remains an incomplete source-only package for full ROM reproduction, with owner licence/identity decisions recorded; no public publication or GitHub Release has occurred.

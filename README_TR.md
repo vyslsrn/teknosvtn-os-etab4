@@ -22,7 +22,7 @@ Parmak, hoparlör ve Kurulum Merkezi kurulumu sıfırlamadan önce geçti. Sonra
 
 Tek genel proje lisansı atanmadı; [LICENSE](LICENSE), [NOTICE](NOTICE) ve özgün bildirimler korunur. Hakları çözülmemiş içerik yayımlanmaz. LineageOS, Google veya General Mobile'ın resmi ya da güvenli biçimde sürdürülen ürünü değildir; garanti/güvenlik bakım taahhüdü yoktur.
 
-[Katkı](CONTRIBUTING.md), [güvenlik](SECURITY.md), [English](README.md). Önerilen depo/etiket `teknosvtn-os-etab4`, `v1.0-source`; uzak depo yapılandırılmadı.
+[Katkı](CONTRIBUTING.md), [güvenlik](SECURITY.md), [English](README.md). Önerilen depo/etiket `teknosvtn-os-etab4`, `v1.0-source`; kaynak deposu PRIVATE durumdadır.
 
 ## Donanım ve geliştirme
 
@@ -43,4 +43,4 @@ Aşağıdakiler arşivdeki gerçek test deseni kareleridir; kimlik bilgileri aç
 
 ## Yeniden üretim ve inceleme durumu
 
-Çekirdek tarifi **yalnız atılabilir bir kaynak checkout'unda kullanılmalı; özgün çalışan projede asla çalıştırılmamalıdır**. Önce [derleme ve açık eksikler](docs/BUILD.md) okunmalıdır. Dört Android bileşeninin taban commitleri arşivden bulundu ve yamalar geri alındığında dokunulan dosyalar kamuya açık upstream içerikleriyle eşleşti; bütün güncel depo HEAD'leri kanıtlanmış sayılmaz. İzlenmeyen 12 çekirdek dosyasının kökeni belirlendi: beşi birebir shipped kopya, yedisi üretilmiş çıktı. Yeniden derleme yapılmadı. Tam ROM yeniden üretimi için eksik kaynak-only paketidir; lisans/yazar kararları kaydedildi. Yükleme veya sürüm yayını yapılmadı.
+Çekirdek tarifi **yalnız atılabilir bir kaynak checkout'unda kullanılmalı; özgün çalışan projede asla çalıştırılmamalıdır**. Önce [derleme ve açık eksikler](docs/BUILD.md) okunmalıdır. Dört Android bileşeninin taban commitleri arşivden bulundu ve yamalar geri alındığında dokunulan dosyalar kamuya açık upstream içerikleriyle eşleşti; bütün güncel depo HEAD'leri kanıtlanmış sayılmaz. İzlenmeyen 12 çekirdek dosyasının kökeni belirlendi: beşi birebir shipped kopya, yedisi üretilmiş çıktı. Yeniden derleme yapılmadı. Tam ROM yeniden üretimi için eksik kaynak-only paketidir; lisans/yazar kararları kaydedildi. Herkese açık yayın veya GitHub Release yapılmadı.
