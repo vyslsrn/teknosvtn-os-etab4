@@ -1,0 +1,70 @@
+[
+  {
+    "component": "frameworks/av",
+    "archived_commit": "99885127c34ad960efbb6c585c27938f384e6d75",
+    "upstream": "https://github.com/LineageOS/android_frameworks_av",
+    "status": "VERIFIED_TOUCHED_FILE_BASE",
+    "files": [
+      {
+        "path": "media/libmediaplayerservice/nuplayer/NuPlayerDecoder.cpp",
+        "upstream_url": "https://raw.githubusercontent.com/LineageOS/android_frameworks_av/99885127c34ad960efbb6c585c27938f384e6d75/media/libmediaplayerservice/nuplayer/NuPlayerDecoder.cpp",
+        "upstream_sha256": "152b37daad8ee4c85fe5038fe46389735c7fa0a6d00d47a62ac15f75816bdacb",
+        "base_matches_reversed_existing_source": true
+      },
+      {
+        "path": "media/libstagefright/colorconversion/ColorConverter.cpp",
+        "upstream_url": "https://raw.githubusercontent.com/LineageOS/android_frameworks_av/99885127c34ad960efbb6c585c27938f384e6d75/media/libstagefright/colorconversion/ColorConverter.cpp",
+        "upstream_sha256": "3d6e1f8631cf90da518dec7014bf18ec870de817de2e02a8e81b859c2ad39c74",
+        "base_matches_reversed_existing_source": true
+      },
+      {
+        "path": "media/libstagefright/colorconversion/SoftwareRenderer.cpp",
+        "upstream_url": "https://raw.githubusercontent.com/LineageOS/android_frameworks_av/99885127c34ad960efbb6c585c27938f384e6d75/media/libstagefright/colorconversion/SoftwareRenderer.cpp",
+        "upstream_sha256": "b3f0b79486625c4b5e229ee47f66771a14cf491ba468283ef35d2caf05cb4e00",
+        "base_matches_reversed_existing_source": true
+      }
+    ]
+  },
+  {
+    "component": "frameworks/base",
+    "archived_commit": "3ea44fbb9f601f0708fd858cd0e08918e363df34",
+    "upstream": "https://github.com/LineageOS/android_frameworks_base",
+    "status": "VERIFIED_TOUCHED_FILE_BASE",
+    "files": [
+      {
+        "path": "services/core/java/com/android/server/display/DisplayPowerController.java",
+        "upstream_url": "https://raw.githubusercontent.com/LineageOS/android_frameworks_base/3ea44fbb9f601f0708fd858cd0e08918e363df34/services/core/java/com/android/server/display/DisplayPowerController.java",
+        "upstream_sha256": "fab323514178b7e75c420af4bbfe8c5530bc5ed1c96e214172e41b1f584044cd",
+        "base_matches_reversed_existing_source": true
+      }
+    ]
+  },
+  {
+    "component": "frameworks/native",
+    "archived_commit": "a2efd4f088d7e9fb870b56a08b0f831e0b05321a",
+    "upstream": "https://github.com/LineageOS/android_frameworks_native",
+    "status": "VERIFIED_TOUCHED_FILE_BASE",
+    "files": [
+      {
+        "path": "libs/gui/GLConsumer.cpp",
+        "upstream_url": "https://raw.githubusercontent.com/LineageOS/android_frameworks_native/a2efd4f088d7e9fb870b56a08b0f831e0b05321a/libs/gui/GLConsumer.cpp",
+        "upstream_sha256": "0ee43cd0861d948c3d299d3747f6bd4ee0eeb71abdc61fbd7e61400e88f05207",
+        "base_matches_reversed_existing_source": true
+      }
+    ]
+  },
+  {
+    "component": "packages/apps/Camera2",
+    "archived_commit": "a1f88324c6164541a6b49abfdf2b13c0bf3c2695",
+    "upstream": "https://github.com/LineageOS/android_packages_apps_Camera2",
+    "status": "VERIFIED_TOUCHED_FILE_BASE",
+    "files": [
+      {
+        "path": "src/com/android/camera/one/config/OneCameraFeatureConfigCreator.java",
+        "upstream_url": "https://raw.githubusercontent.com/LineageOS/android_packages_apps_Camera2/a1f88324c6164541a6b49abfdf2b13c0bf3c2695/src/com/android/camera/one/config/OneCameraFeatureConfigCreator.java",
+        "upstream_sha256": "c6ade5f26f1246585030d5af9823009023c11d989b6a09024141706148bfa939",
+        "base_matches_reversed_existing_source": true
+      }
+    ]
+  }
+]

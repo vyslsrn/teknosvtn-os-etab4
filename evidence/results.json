@@ -1,0 +1,84 @@
+{
+  "method": "Derived summaries of existing historical reports; no device tests rerun. PASS means reported in the historical evidence, not a new acceptance.",
+  "a11_1_offline_checks": {
+    "reported_pass": 83,
+    "reported_total": 83,
+    "rerun": false
+  },
+  "sleep_wake": {
+    "reported_pass": 40,
+    "reported_total": 40
+  },
+  "consecutive_videos": {
+    "count": 15,
+    "lost_ram_mb_min": 62.6,
+    "lost_ram_mb_max": 64.4
+  },
+  "mixed_use": {
+    "duration_seconds": 918,
+    "crash": 0,
+    "anr": 0,
+    "watchdog": 0,
+    "soc_max_celsius": 67,
+    "numeric_sample_count": 191
+  },
+  "video_fps": {
+    "h264_hw_1280x720": 30.0,
+    "h264_hw_1280x800": 30.0,
+    "vp8_sw_640x480": 29.8,
+    "vp8_sw_854x480": 29.9,
+    "vp9_sw_640x360": 30.0,
+    "h264_sw_1080p_light": 29.6,
+    "h264_sw_1080p_heavy": 27.8,
+    "heavy_max_stall_ms": 552
+  },
+  "a11_separate_runs": {
+    "five_second_vp8_lost_ram_mb": [
+      60.9,
+      127.2
+    ],
+    "different_run_peak_lost_ram_mb": 528,
+    "comparable_conditions": false
+  },
+  "browser_retained_memory": {
+    "observed_mb": [
+      11,
+      16
+    ],
+    "target_mb": 10,
+    "target_exceeded": true,
+    "repeat_accumulating_trend_observed": false
+  },
+  "exceptions": [
+    "Five third-party application ANRs on first boot; distinct from zero-ANR mixed-use run.",
+    "Play JNI/background crash observed; not fixed.",
+    "Physical touch, speaker and setup-center app installation passed before reset.",
+    "Language screen after reset user-confirmed; wizard completion, new-account Play install/update and reboot persistence PENDING_RECIPIENT.",
+    "No-GApps build not device-tested; no battery-life measurement."
+  ],
+  "historical_report_sha256": {
+    "A11_1_FIZIKSEL_KABUL_RAPORU_TR.md": "24ca16047869396cce936dbd76c4652e0589546cecc2b1e409c7cecbf8e45830",
+    "A11_1_DUZELTME_VE_ROM_ADAYI_RAPORU_TR.md": "14d383a44cd844cd6c5528601e10863d465259b6c572c356fe6b31ae578c47b2",
+    "A14_KURULUM_MERKEZI_VE_DEVIR_RAPORU_TR.md": "04ae3001b34ad34f4b6bd0a8bd87f060efc46fb7d2a9b64b28a377c720c20268"
+  },
+  "sampling": {
+    "samples": 191,
+    "first_elapsed_s": 5,
+    "last_elapsed_s": 902,
+    "sample_window_span_s": 897,
+    "reported_test_duration_s": 918,
+    "csv_soc_max_c": 67,
+    "csv_soc_mean_c": 54.361256544502616,
+    "unaccounted_memory_definition": "MemTotal - (MemFree+Buffers+Cached+SwapCached+AnonPages+Slab+KernelStack+PageTables); original values divided by 1024. Not total used RAM or dumpsys Lost RAM.",
+    "free_plus_cache_definition": "MemFree + Cached - Shmem, divided by 1024",
+    "timing": "t column is rounded seconds since test loop start. Report duration includes final loop actions; 191 samples end at t=902, test loop reported 918 s. Do not claim full-duration sampled coverage."
+  },
+  "calculator_r2": {
+    "earlier_151_seconds": "Withdrawn as measurement-tool error per owner review correction; no separate archived diagnosis located",
+    "subsequent_launch_seconds": [
+      0.6,
+      1.1
+    ],
+    "basis": "Retained original physical acceptance report states subsequent three launches 0.6\u20131.1 s; it still describes old cause as unknown"
+  }
+}

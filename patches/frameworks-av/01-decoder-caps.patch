@@ -1,0 +1,93 @@
+diff --git a/media/libmediaplayerservice/nuplayer/NuPlayerDecoder.cpp b/media/libmediaplayerservice/nuplayer/NuPlayerDecoder.cpp
+index 5537ab0..f1d060f 100644
+--- a/media/libmediaplayerservice/nuplayer/NuPlayerDecoder.cpp
++++ b/media/libmediaplayerservice/nuplayer/NuPlayerDecoder.cpp
+@@ -52,6 +52,9 @@
+ #include <media/stagefright/foundation/AMessage.h>
+ #include <media/stagefright/MediaBuffer.h>
+ #include <media/stagefright/MediaCodec.h>
++#include <media/stagefright/MediaCodecList.h>
++#include <media/IMediaCodecList.h>
++#include <media/MediaCodecInfo.h>
+ #include <media/stagefright/MediaDefs.h>
+ #include <media/stagefright/MediaErrors.h>
+ 
+@@ -273,6 +276,39 @@ void NuPlayer::Decoder::onMessageReceived(const sp<AMessage> &msg) {
+     }
+ }
+ 
++// e-tab4 (A8): Android 7 ACodec ile 2012 tarihli SEC OMX cozucusu 1080p'de cikis portunu
++// yeniden yapilandiramiyor; hata sonrasi mediaserver'da oynatici takili kaliyor. Bu nedenle
++// cozucu, media_codecs.xml'de bildirilen boyut/makroblok sinirlarina gore secilir.
++static bool decoderAcceptsVideoSize(
++        const sp<MediaCodecInfo> &info, const char *mime, int32_t width, int32_t height) {
++    if (info == NULL) {
++        return false;
++    }
++    const sp<MediaCodecInfo::Capabilities> caps = info->getCapabilitiesFor(mime);
++    if (caps == NULL) {
++        return false;
++    }
++    const sp<AMessage> details = caps->getDetails();
++    AString range;
++    if (details != NULL && details->findString("size-range", &range)) {
++        int minW, minH, maxW, maxH;
++        if (sscanf(range.c_str(), "%dx%d-%dx%d", &minW, &minH, &maxW, &maxH) == 4
++                && (width < minW || height < minH || width > maxW || height > maxH)) {
++            return false;
++        }
++    }
++    if (details != NULL && details->findString("block-count-range", &range)) {
++        int minBlocks, maxBlocks;
++        if (sscanf(range.c_str(), "%d-%d", &minBlocks, &maxBlocks) == 2) {
++            const int64_t blocks = (int64_t)((width + 15) / 16) * ((height + 15) / 16);
++            if (blocks > maxBlocks) {
++                return false;
++            }
++        }
++    }
++    return true;
++}
++
+ void NuPlayer::Decoder::onConfigure(const sp<AMessage> &format) {
+     CHECK(mCodec == NULL);
+ 
+@@ -299,8 +335,36 @@ void NuPlayer::Decoder::onConfigure(const sp<AMessage> &format) {
+             mCodec = MediaCodec::CreateByComponentName(
+                     mCodecLooper, mComponentName.c_str(), NULL, mPid);
+         } else {
+-            mCodec = MediaCodec::CreateByType(
+-                    mCodecLooper, mime.c_str(), false /* encoder */, NULL /* err */, mPid);
++            int32_t width = 0, height = 0;
++            const sp<IMediaCodecList> list = MediaCodecList::getInstance();
++            if (!mIsAudio && list != NULL
++                    && format->findInt32("width", &width) && format->findInt32("height", &height)
++                    && width > 0 && height > 0) {
++                Vector<AString> matching;
++                MediaCodecList::findMatchingCodecs(
++                        mime.c_str(), false /* encoder */, 0 /* flags */, &matching);
++                for (size_t i = 0; i < matching.size() && mCodec == NULL; ++i) {
++                    const ssize_t index = list->findCodecByName(matching[i].c_str());
++                    if (index < 0 || !decoderAcceptsVideoSize(
++                            list->getCodecInfo(index), mime.c_str(), width, height)) {
++                        ALOGI("[%s] %dx%d desteklenmiyor, atlaniyor",
++                                matching[i].c_str(), width, height);
++                        continue;
++                    }
++                    mCodec = MediaCodec::CreateByComponentName(
++                            mCodecLooper, matching[i], NULL /* err */, mPid);
++                }
++                if (mCodec == NULL && !matching.isEmpty()) {
++                    // Kontrollu hata: hicbir cozucu bu boyutu bildirmiyor.
++                    ALOGE("No decoder supports %s at %dx%d", mime.c_str(), width, height);
++                    handleError(ERROR_UNSUPPORTED);
++                    return;
++                }
++            }
++            if (mCodec == NULL) {
++                mCodec = MediaCodec::CreateByType(
++                        mCodecLooper, mime.c_str(), false /* encoder */, NULL /* err */, mPid);
++            }
+         }
+     }
+ 

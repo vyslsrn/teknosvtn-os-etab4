@@ -1,0 +1,7 @@
+# Dependencies and excluded sources
+
+No third-party application APK, branded icon, font, firmware or proprietary driver is embedded. Real project test-pattern screenshots and numeric-data charts are included for review. Obtain user applications directly from their authors or official stores, subject to their terms: [Material Files](https://github.com/zhanghai/MaterialFiles), [MuPDF viewer](https://github.com/ArtifexSoftware/mupdf-android-viewer), [VLC](https://code.videolan.org/videolan/vlc-android), [Markor](https://github.com/gsantner/markor). No application dependency downloads were performed.
+
+Setup-center code remains excluded because independent authorship/ownership is not sufficiently established by the retained inventory. The owner's R2 Apache approval is conditional on verified ownership, so it is not applied to ambiguous material. Its packaged APK assets and signing keys are also excluded. Thus this bundle does not build an installer. A future separately licensed source release must omit embedded APKs and document versions, upstream signatures/hashes and recipient acquisition steps.
+
+Proprietary HAL/firmware would need to be obtained by the owner from their own compatible device or another authorised source, respecting applicable rights. No extraction is performed or generic partition-copy procedure provided here: factory dumps can expose identity/calibration and are not redistributable source.

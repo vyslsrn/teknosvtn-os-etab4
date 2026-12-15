@@ -1,0 +1,21 @@
+{
+  "suggested_name": "teknosvtn-os-etab4",
+  "description": "Unofficial Android 7.1.2 (LineageOS 14.1) restoration for General Mobile e-tab4 (mehmet): reviewed source patches, tests and documentation.",
+  "topics": [
+    "android",
+    "lineageos",
+    "etab4",
+    "mehmet",
+    "exynos4412",
+    "mali400",
+    "custom-rom",
+    "android-nougat",
+    "device-restoration"
+  ],
+  "suggested_tag": "v1.0-source",
+  "initial_visibility": "private",
+  "owner": "vyslsrn",
+  "exact_repository_confirmed": true,
+  "repository": "teknosvtn-os-etab4",
+  "remote_created": false
+}

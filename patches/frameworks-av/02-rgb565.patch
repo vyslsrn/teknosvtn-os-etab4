@@ -1,0 +1,70 @@
+--- a/media/libstagefright/colorconversion/SoftwareRenderer.cpp
++++ b/media/libstagefright/colorconversion/SoftwareRenderer.cpp
+@@ -109,6 +109,12 @@
+     if (!runningInEmulator()) {
+         switch (mColorFormat) {
+             case OMX_COLOR_FormatYUV420Planar:
++#ifdef EXYNOS4_ENHANCEMENTS
++                // mehmet (A11.1): the stock Mali-400 blob fails to map the YV12 buffers used
++                // here and leaks GPU memory on every failure (black video). Keep the generic
++                // RGB565 conversion selected above.
++                break;
++#endif
+             case OMX_COLOR_FormatYUV420SemiPlanar:
+             case OMX_TI_COLOR_FormatYUV420PackedSemiPlanar:
+             {
+@@ -151,12 +157,17 @@
+     CHECK(mConverter == NULL || mConverter->isValid());
+ 
+ #ifdef EXYNOS4_ENHANCEMENTS
++    // Converted RGB565 frames are only sampled by the GPU, so they use the same plain usage
++    // as any CPU rendered window; FIMC1 memory is for YUV overlays only.
+     CHECK_EQ(0,
+             native_window_set_usage(
+             mNativeWindow.get(),
+-            GRALLOC_USAGE_SW_READ_NEVER | GRALLOC_USAGE_SW_WRITE_OFTEN
++            mConverter != NULL
++            ? (GRALLOC_USAGE_SW_READ_NEVER | GRALLOC_USAGE_SW_WRITE_OFTEN
++            | GRALLOC_USAGE_HW_TEXTURE)
++            : (GRALLOC_USAGE_SW_READ_NEVER | GRALLOC_USAGE_SW_WRITE_OFTEN
+             | GRALLOC_USAGE_HW_TEXTURE | GRALLOC_USAGE_EXTERNAL_DISP
+-            | GRALLOC_USAGE_HW_FIMC1));
++            | GRALLOC_USAGE_HW_FIMC1)));
+ #else
+     CHECK_EQ(0,
+             native_window_set_usage(
+@@ -243,6 +254,10 @@
+     // TODO move the other conversions also into ColorConverter, and
+     // fix cropping issues (when mCropLeft/Top != 0 or mWidth != mCropWidth)
+     if (mConverter) {
++        if (mColorFormat == OMX_COLOR_FormatYUV420Planar
++                && (size_t)mWidth * mHeight * 3 / 2 > size) {
++            goto skip_copying;
++        }
+         mConverter->convert(
+                 data,
+                 mWidth, mHeight,
+--- a/media/libstagefright/colorconversion/ColorConverter.cpp
++++ b/media/libstagefright/colorconversion/ColorConverter.cpp
+@@ -218,16 +218,18 @@
+     const uint8_t *src_y =
+         (const uint8_t *)src.mBits + src.mCropTop * src.mWidth + src.mCropLeft;
+ 
++    // mehmet (A11.1): chroma offset is relative to the buffer start, not to the cropped luma
++    // pointer (the old form read past the end of the buffer for a non-zero crop origin).
+     const uint8_t *src_u =
+-        (const uint8_t *)src_y + src.mWidth * src.mHeight
+-        + src.mCropTop * (src.mWidth / 2) + src.mCropLeft / 2;
++        (const uint8_t *)src.mBits + src.mWidth * src.mHeight
++        + (src.mCropTop / 2) * (src.mWidth / 2) + src.mCropLeft / 2;
+ 
+     const uint8_t *src_v =
+         src_u + (src.mWidth / 2) * (src.mHeight / 2);
+ 
+ 
+     libyuv::I420ToRGB565(src_y, src.mWidth, src_u, src.mWidth / 2, src_v, src.mWidth / 2,
+-            (uint8 *)dst_ptr, dst.mWidth * 2, dst.mWidth, dst.mHeight);
++            (uint8 *)dst_ptr, dst.mWidth * 2, src.cropWidth(), src.cropHeight());
+ 
+     return OK;
+ }

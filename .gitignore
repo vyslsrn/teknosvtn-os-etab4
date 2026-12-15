@@ -1,0 +1,21 @@
+# Publication-only repository
+/PRIVATE_AUDIT/
+*.zip
+*.apk
+*.img
+*.bin
+*.so
+*.o
+*.a
+*.vhdx
+*.qcow2
+*.pk8
+*.pem
+*.key
+*.jks
+*.keystore
+.env*
+__pycache__/
+*.pyc
+out/
+build/

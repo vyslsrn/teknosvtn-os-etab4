@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/tahamsaglam/willow",
+  "base_commit": "455b3a3cdebc02ad7b6da477851f625b552225ab",
+  "local_patch_series_head": "9e82068ac86323fb7cd357b305d940371621f70d",
+  "changed_files": 115,
+  "source_comparison": "All tracked changes represented by cumulative diff; every changed file reconstructed and byte-compared locally",
+  "untracked_source_files": [
+    "arch/arm/boot/compressed/lib1funcs.S",
+    "drivers/tty/vt/consolemap_deftbl.c",
+    "drivers/tty/vt/defkeymap.c",
+    "kernel/config_data.h",
+    "kernel/timeconst.h",
+    "lib/crc32table.h",
+    "scripts/kconfig/lex.zconf.c",
+    "scripts/kconfig/zconf.hash.c",
+    "scripts/kconfig/zconf.tab.c",
+    "scripts/mod/elfconfig.h",
+    "security/selinux/av_permissions.h",
+    "security/selinux/flask.h"
+  ],
+  "config_matches_existing_build": true,
+  "zimage_matches_existing_A7_output": true,
+  "limitations": [
+    "Upstream base commit is locally present; remote whole-tree availability not tested. Changed tracked source comparison is to existing build tree, not a fresh build.",
+    "Full ROM manifest and proprietary dependencies are not supplied.",
+    "Does not establish complete corresponding source for all software already handed over."
+  ],
+  "untracked_source_accounting": "See GENERATED_SOURCE_ORIGINS.json: five exact shipped copies, seven generated outputs with identified rules/inputs; no generators executed"
+}

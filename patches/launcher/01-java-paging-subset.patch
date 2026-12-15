@@ -1,0 +1,77 @@
+--- a/src/com/android/launcher3/PagedView.java
++++ b/src/com/android/launcher3/PagedView.java
+@@ -65,8 +65,9 @@
+     // the min drag distance for a fling to register, to prevent random page shifts
+     private static final int MIN_LENGTH_FOR_FLING = 25;
+ 
+-    protected static final int PAGE_SNAP_ANIMATION_DURATION = 750;
+-    protected static final int SLOW_PAGE_SNAP_ANIMATION_DURATION = 950;
++    // TeknoSvtn: hafif ve hizli gecisler (~200-300 ms)
++    protected static final int PAGE_SNAP_ANIMATION_DURATION = 280;
++    protected static final int SLOW_PAGE_SNAP_ANIMATION_DURATION = 400;
+     protected static final float NANOTIME_DIV = 1000000000.0f;
+ 
+     private static final float RETURN_TO_ORIGINAL_PAGE_THRESHOLD = 0.33f;
+@@ -2043,6 +2044,8 @@
+         // user flings, so we scale the duration by a value near to the derivative of the scroll
+         // interpolator at zero, ie. 5. We use 4 to make it a little slower.
+         duration = 4 * Math.round(1000 * Math.abs(distance / velocity));
++        // TeknoSvtn: firlatma suresi 180-300 ms araliginda tutulur.
++        duration = Math.max(180, Math.min(300, duration));
+ 
+         snapToPage(whichPage, delta, duration);
+     }
+--- a/src/com/android/launcher3/Workspace.java
++++ b/src/com/android/launcher3/Workspace.java
+@@ -4657,9 +4657,8 @@
+      * preference.
+      */
+     private void setScrollingWallpaper() {
+-        mScrollWallpaper = SettingsProvider.getBoolean(mLauncher,
+-                SettingsProvider.SETTINGS_UI_HOMESCREEN_SCROLLING_WALLPAPER_SCROLL,
+-                R.bool.preferences_interface_homescreen_scrolling_wallpaper_scroll_default);
++        // TeknoSvtn: kaydirilan duvar kagidi her zaman kapali.
++        mScrollWallpaper = false;
+         if (!mScrollWallpaper) {
+             if (mWindowToken != null) mWallpaperManager.setWallpaperOffsets(mWindowToken, 0f, 0.5f);
+         } else {
+--- a/src/com/android/launcher3/InvariantDeviceProfile.java
++++ b/src/com/android/launcher3/InvariantDeviceProfile.java
+@@ -63,6 +63,8 @@
+     }
+ 
+     public final static int GRID_SIZE_MAX = 3;
++    /** TeknoSvtn: ana ekran satir/sutun sayisi. */
++    public final static int TEKNOSVTN_GRID = 5;
+     public final static int GRID_SIZE_MIN = 2;
+ 
+     // This is a static that we use for the default icon size on a 4/5-inch phone
+@@ -182,10 +184,16 @@
+         numFolderColumns = closestProfile.numFolderColumns;
+         minAllAppsPredictionColumns = closestProfile.minAllAppsPredictionColumns;
+ 
++        // TeknoSvtn: ana ekran sabit 5x5 simge duzeni.
++        numRows = TEKNOSVTN_GRID;
++        numColumns = TEKNOSVTN_GRID;
++        defaultLayoutId = R.xml.default_workspace_5x5;
+         numRowsBase = numRows;
+         int gridResize = SettingsProvider.getIntCustomDefault(context,
+                 SettingsProvider.SETTINGS_UI_DYNAMIC_GRID_SIZE, 0);
+-        if (GridSize.getModeForValue(gridResize) != GridSize.Custom) {
++        if (true) {
++            // TeknoSvtn: izgara boyutu ayari devre disi (5x5 sabit).
++        } else if (GridSize.getModeForValue(gridResize) != GridSize.Custom) {
+             numRows += gridResize;
+         } else {
+             int iTempNumberOfRows = SettingsProvider.getIntCustomDefault(context,
+@@ -195,7 +203,9 @@
+             }
+         }
+         numColumnsBase = numColumns;
+-        if (GridSize.getModeForValue(gridResize) != GridSize.Custom) {
++        if (true) {
++            // TeknoSvtn: izgara boyutu ayari devre disi (5x5 sabit).
++        } else if (GridSize.getModeForValue(gridResize) != GridSize.Custom) {
+             numColumns += gridResize;
+         } else {
+             int iTempNumberOfColumns = SettingsProvider.getIntCustomDefault(context,

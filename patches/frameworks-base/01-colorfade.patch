@@ -1,0 +1,40 @@
+--- a/services/core/java/com/android/server/display/DisplayPowerController.java
++++ b/services/core/java/com/android/server/display/DisplayPowerController.java
+@@ -37,6 +37,7 @@
+ import android.os.PowerManager;
+ import android.os.RemoteException;
+ import android.os.SystemClock;
++import android.os.SystemProperties;
+ import android.os.Trace;
+ import android.util.MathUtils;
+ import android.util.Slog;
+@@ -163,6 +164,12 @@
+     // True if we should fade the screen while turning it off, false if we should play
+     // a stylish color fade animation instead.
+     private boolean mColorFadeFadesConfig;
++
++    // mehmet (A11.1): false on devices whose GL driver crashes system_server while the color
++    // fade GL resources are torn down at screen off. The screen then turns off without the
++    // optional transition, using the same path as a request without performScreenOffTransition.
++    private final boolean mColorFadeEnabled =
++            !SystemProperties.getBoolean("ro.display.disable_color_fade", false);
+ 
+     // The pending power request.
+     // Initially null until the first call to requestPowerState.
+@@ -1010,7 +1017,7 @@
+                 setScreenState(Display.STATE_OFF);
+                 mPendingScreenOff = false;
+                 mPowerState.dismissColorFadeResources();
+-            } else if (performScreenOffTransition
++            } else if (mColorFadeEnabled && performScreenOffTransition
+                     && mPowerState.prepareColorFade(mContext,
+                             mColorFadeFadesConfig ?
+                                     ColorFade.MODE_FADE : ColorFade.MODE_COOL_DOWN)
+@@ -1179,6 +1186,7 @@
+         pw.println("  mAllowAutoBrightnessWhileDozingConfig=" +
+                 mAllowAutoBrightnessWhileDozingConfig);
+         pw.println("  mColorFadeFadesConfig=" + mColorFadeFadesConfig);
++        pw.println("  mColorFadeEnabled=" + mColorFadeEnabled);
+ 
+         mHandler.runWithScissors(new Runnable() {
+             @Override

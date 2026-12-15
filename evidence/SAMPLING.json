@@ -1,0 +1,12 @@
+{
+  "samples": 191,
+  "first_elapsed_s": 5,
+  "last_elapsed_s": 902,
+  "sample_window_span_s": 897,
+  "reported_test_duration_s": 918,
+  "csv_soc_max_c": 67,
+  "csv_soc_mean_c": 54.361256544502616,
+  "unaccounted_memory_definition": "MemTotal - (MemFree+Buffers+Cached+SwapCached+AnonPages+Slab+KernelStack+PageTables); original values divided by 1024. Not total used RAM or dumpsys Lost RAM.",
+  "free_plus_cache_definition": "MemFree + Cached - Shmem, divided by 1024",
+  "timing": "t column is rounded seconds since test loop start. Report duration includes final loop actions; 191 samples end at t=902, test loop reported 918 s. Do not claim full-duration sampled coverage."
+}

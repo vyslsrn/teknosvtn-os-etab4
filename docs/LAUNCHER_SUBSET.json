@@ -1,0 +1,26 @@
+{
+  "upstream": "https://github.com/LineageOS/android_packages_apps_Trebuchet",
+  "archived_base_commit": "97e1ae086b11f806e55e6259972f87208ae6550b",
+  "base_status": "Selected original Java files byte-match public upstream at archived commit; full current tree HEAD not asserted",
+  "files": [
+    {
+      "path": "src/com/android/launcher3/PagedView.java",
+      "base_sha256": "52533afbda603e9be17fc97b6e07188549742a7023f1a7581a81953ba45e2c65",
+      "modified_sha256": "8b65972e33ea8b136c000cdffbf8e5fc4bb11aa787771e28b799cb8e1207f252",
+      "header": "Apache-2.0 retained"
+    },
+    {
+      "path": "src/com/android/launcher3/Workspace.java",
+      "base_sha256": "61c8c8492cd2e3150954f7d631087a78091523fccd08ae945e4e7d7765d04d96",
+      "modified_sha256": "ef297f627178538ffccca218ee377375f53bc833de03fcb61af3cd11b470cb42",
+      "header": "Apache-2.0 retained"
+    },
+    {
+      "path": "src/com/android/launcher3/InvariantDeviceProfile.java",
+      "base_sha256": "4df2023706a6c5668f88629785a11ccc0198bf37b3e1b95244020b9dc0d79e97",
+      "modified_sha256": "84dcefbb768b5a510059db7794555f7c05671ad14f8b394c84181da012a82263",
+      "header": "Apache-2.0 retained"
+    }
+  ],
+  "scope": "Only three existing Apache-licensed Java paging files; no branding XML, icons, images, binaries or build scripts. Not a complete Launcher; resource/config dependencies remain."
+}

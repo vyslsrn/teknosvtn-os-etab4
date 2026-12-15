@@ -1,0 +1,9 @@
+TeknoSvtn OS 1.0 is an unofficial restoration project. Android Open Source Project, LineageOS contributors, Linux contributors and original kernel authors retain their copyright and credits.
+
+Framework/camera patch notices are in notices/. The kernel base is tahamsaglam/willow commit 455b3a3cdebc02ad7b6da477851f625b552225ab; all original source headers and notices must be retained when obtaining it. The cumulative patch includes the local compatibility series and A7 changes; it does not replace upstream notices. Recorded local patch authors include Carbon Engineer and subsequent TeknoSvtn project work; no ownership transfer is implied.
+
+Changes: Android compatibility and SELinux backports; power/regulator/signal corrections; software video RGB565 conversion and YV12 guard; optional ColorFade; decoder limits and HAL1 camera selection. Source publication preparation did not rebuild the reference system.
+
+LineageOS, Android, Google, General Mobile and application names belong to their owners. No endorsement or affiliation is implied. Proprietary Mali userspace/HAL/firmware and Google applications are not distributed here.
+
+R2 owner decision: independent gralloc source publication copies Apache-2.0; original documentation/test summaries/charts CC BY 4.0, attribution vyslsrn / TeknoSvtn OS. Two historical test-pattern frames included with explicit publication permission, outside the general CC grant. Existing upstream licences and authors remain unchanged.

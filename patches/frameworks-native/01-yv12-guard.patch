@@ -1,0 +1,71 @@
+--- a/libs/gui/GLConsumer.cpp
++++ b/libs/gui/GLConsumer.cpp
+@@ -48,6 +48,41 @@
+ #define EGL_PROTECTED_CONTENT_EXT 0x32C0
+ 
+ namespace android {
++
++#ifdef EXYNOS4_ENHANCEMENTS
++// mehmet (A11.1): when the stock Mali-400 blob cannot map a YV12 buffer it drops only one of the
++// references held on the half-built image, so every failed eglCreateImageKHR() leaks GPU memory.
++// The plane layout depends only on the geometry, so a geometry that failed once fails always:
++// remember it and do not call into the blob again. Geometries that work are never affected.
++class Yv12FailureCache {
++public:
++    bool contains(uint32_t w, uint32_t h, uint32_t stride) {
++        Mutex::Autolock _l(mLock);
++        return find(w, h, stride);
++    }
++    void add(uint32_t w, uint32_t h, uint32_t stride) {
++        Mutex::Autolock _l(mLock);
++        if (find(w, h, stride)) return;
++        Entry& e = mEntries[mNext % MAX_ENTRIES];
++        e.w = w; e.h = h; e.stride = stride;
++        mNext++;
++    }
++private:
++    enum { MAX_ENTRIES = 32 };
++    struct Entry { uint32_t w, h, stride; };
++    bool find(uint32_t w, uint32_t h, uint32_t stride) const {
++        for (uint32_t i = 0; i < MAX_ENTRIES && i < mNext; i++) {
++            const Entry& e = mEntries[i];
++            if (e.w == w && e.h == h && e.stride == stride) return true;
++        }
++        return false;
++    }
++    Mutex mLock;
++    Entry mEntries[MAX_ENTRIES];
++    uint32_t mNext = 0;
++};
++static Yv12FailureCache sYv12Failures;
++#endif
+ 
+ // Macros for including the GLConsumer name in log messages
+ #define GLC_LOGV(x, ...) ALOGV("[%s] " x, mName.string(), ##__VA_ARGS__)
+@@ -1212,6 +1247,13 @@
+ 
+ EGLImageKHR GLConsumer::EglImage::createImage(EGLDisplay dpy,
+         const sp<GraphicBuffer>& graphicBuffer, const Rect& crop) {
++#ifdef EXYNOS4_ENHANCEMENTS
++    const bool isYv12 = graphicBuffer->getPixelFormat() == HAL_PIXEL_FORMAT_YV12;
++    if (isYv12 && sYv12Failures.contains(graphicBuffer->getWidth(),
++            graphicBuffer->getHeight(), graphicBuffer->getStride())) {
++        return EGL_NO_IMAGE_KHR;
++    }
++#endif
+     EGLClientBuffer cbuf =
+             static_cast<EGLClientBuffer>(graphicBuffer->getNativeBuffer());
+     const bool createProtectedImage =
+@@ -1248,6 +1290,12 @@
+     if (image == EGL_NO_IMAGE_KHR) {
+         EGLint error = eglGetError();
+         ALOGE("error creating EGLImage: %#x", error);
++#ifdef EXYNOS4_ENHANCEMENTS
++        if (isYv12) {
++            sYv12Failures.add(graphicBuffer->getWidth(),
++                    graphicBuffer->getHeight(), graphicBuffer->getStride());
++        }
++#endif
+         eglTerminate(dpy);
+     }
+     return image;

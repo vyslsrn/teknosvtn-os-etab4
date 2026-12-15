@@ -1,0 +1,81 @@
+[
+  {
+    "path": "patches/frameworks-av/01-decoder-caps.patch",
+    "component": "frameworks/av",
+    "repository": "https://github.com/LineageOS/android_frameworks_av",
+    "base_commit": "99885127c34ad960efbb6c585c27938f384e6d75",
+    "modified_file_hashes": [
+      {
+        "path": "media/libmediaplayerservice/nuplayer/NuPlayerDecoder.cpp",
+        "sha256": "76c97900a7e122138b983465313927fdaefb4dd881db2860bb127cb28916784d"
+      }
+    ],
+    "reverse_apply_check": true,
+    "base_verification": "VERIFIED_TOUCHED_FILE_BASE",
+    "scope": "Archived pinned commit matches all touched files after reversing packaged patches; current full Git HEAD/whole ROM not proven"
+  },
+  {
+    "path": "patches/frameworks-av/02-rgb565.patch",
+    "component": "frameworks/av",
+    "repository": "https://github.com/LineageOS/android_frameworks_av",
+    "base_commit": "99885127c34ad960efbb6c585c27938f384e6d75",
+    "modified_file_hashes": [
+      {
+        "path": "media/libstagefright/colorconversion/SoftwareRenderer.cpp",
+        "sha256": "a2b580ee3d28dcce4e136bb507b866cf47c31dc064f0fe4e79dfcc948437639d"
+      },
+      {
+        "path": "media/libstagefright/colorconversion/ColorConverter.cpp",
+        "sha256": "3a88e36cc3e9489ed0de1878f465e955ef13fcc84dbbf1bc34f7cb6c97971f01"
+      }
+    ],
+    "reverse_apply_check": true,
+    "base_verification": "VERIFIED_TOUCHED_FILE_BASE",
+    "scope": "Archived pinned commit matches all touched files after reversing packaged patches; current full Git HEAD/whole ROM not proven"
+  },
+  {
+    "path": "patches/frameworks-base/01-colorfade.patch",
+    "component": "frameworks/base",
+    "repository": "https://github.com/LineageOS/android_frameworks_base",
+    "base_commit": "3ea44fbb9f601f0708fd858cd0e08918e363df34",
+    "modified_file_hashes": [
+      {
+        "path": "services/core/java/com/android/server/display/DisplayPowerController.java",
+        "sha256": "b357a7973b79e160b5390cd8d3b5ead9c2f5ec8d0956e1cb389becbf1c2490c9"
+      }
+    ],
+    "reverse_apply_check": true,
+    "base_verification": "VERIFIED_TOUCHED_FILE_BASE",
+    "scope": "Archived pinned commit matches all touched files after reversing packaged patches; current full Git HEAD/whole ROM not proven"
+  },
+  {
+    "path": "patches/frameworks-native/01-yv12-guard.patch",
+    "component": "frameworks/native",
+    "repository": "https://github.com/LineageOS/android_frameworks_native",
+    "base_commit": "a2efd4f088d7e9fb870b56a08b0f831e0b05321a",
+    "modified_file_hashes": [
+      {
+        "path": "libs/gui/GLConsumer.cpp",
+        "sha256": "f9d090bddb316dae36882679e57048cf2d7dde0e15cf440f6b72696616974e34"
+      }
+    ],
+    "reverse_apply_check": true,
+    "base_verification": "VERIFIED_TOUCHED_FILE_BASE",
+    "scope": "Archived pinned commit matches all touched files after reversing packaged patches; current full Git HEAD/whole ROM not proven"
+  },
+  {
+    "path": "patches/camera2/01-hal1.patch",
+    "component": "packages/apps/Camera2",
+    "repository": "https://github.com/LineageOS/android_packages_apps_Camera2",
+    "base_commit": "a1f88324c6164541a6b49abfdf2b13c0bf3c2695",
+    "modified_file_hashes": [
+      {
+        "path": "src/com/android/camera/one/config/OneCameraFeatureConfigCreator.java",
+        "sha256": "93759b3daa5cfc4133238e0f68ba9e74c3ae51952d49fc77211444f38132ac87"
+      }
+    ],
+    "reverse_apply_check": true,
+    "base_verification": "VERIFIED_TOUCHED_FILE_BASE",
+    "scope": "Archived pinned commit matches all touched files after reversing packaged patches; current full Git HEAD/whole ROM not proven"
+  }
+]

@@ -1,0 +1,159 @@
+{
+  "method": "Read-only comparisons, Makefile/.cmd records and compressed-config decoding. No source generator, compiler or build executed.",
+  "files": [
+    {
+      "file": "arch/arm/boot/compressed/lib1funcs.S",
+      "classification": "copied/shipped tracked source",
+      "origin": [
+        "arch/arm/lib/lib1funcs.S"
+      ],
+      "sha256": "fe5c91b3c208995103abc64a3c2e48958d5c3fbce67c982bc403195c81968250",
+      "exact_origin_match": true,
+      "evidence": "Source/destination byte equality and Makefile shipped rule",
+      "remaining_gap": null
+    },
+    {
+      "file": "drivers/tty/vt/defkeymap.c",
+      "classification": "copied/shipped tracked source",
+      "origin": [
+        "drivers/tty/vt/defkeymap.c_shipped"
+      ],
+      "sha256": "f98cc88f061657f96de8a9640d085111de7675b36f6d4bfc70714628951a6f76",
+      "exact_origin_match": true,
+      "evidence": "Source/destination byte equality and Makefile shipped rule",
+      "remaining_gap": null
+    },
+    {
+      "file": "scripts/kconfig/lex.zconf.c",
+      "classification": "copied/shipped tracked source",
+      "origin": [
+        "scripts/kconfig/lex.zconf.c_shipped"
+      ],
+      "sha256": "7e38b43678cd1a7ba50d94f94f31c37834adf071e03c3f035591045b2a2d46e8",
+      "exact_origin_match": true,
+      "evidence": "Source/destination byte equality and Makefile shipped rule",
+      "remaining_gap": null
+    },
+    {
+      "file": "scripts/kconfig/zconf.hash.c",
+      "classification": "copied/shipped tracked source",
+      "origin": [
+        "scripts/kconfig/zconf.hash.c_shipped"
+      ],
+      "sha256": "0fd026159695f8995c230a753513ecdcf16424d612ba32c9608add3ce2299d29",
+      "exact_origin_match": true,
+      "evidence": "Source/destination byte equality and Makefile shipped rule",
+      "remaining_gap": null
+    },
+    {
+      "file": "scripts/kconfig/zconf.tab.c",
+      "classification": "copied/shipped tracked source",
+      "origin": [
+        "scripts/kconfig/zconf.tab.c_shipped"
+      ],
+      "sha256": "1e7cb6666b3a127e7c00ac1f2e8e81fa57fb822a361585f613264989e46625e0",
+      "exact_origin_match": true,
+      "evidence": "Source/destination byte equality and Makefile shipped rule",
+      "remaining_gap": null
+    },
+    {
+      "file": "drivers/tty/vt/consolemap_deftbl.c",
+      "classification": "generated build output",
+      "origin": [
+        "scripts/conmakehash.c",
+        "drivers/tty/vt/cp437.uni"
+      ],
+      "rule_file": "drivers/tty/vt/Makefile",
+      "sha256": "62fb57481c72e1a14dd8b9b3a79194bdfc36bb4c4d0afbfbd660795dc5bf015a",
+      "evidence": "scripts/conmakehash cp437.uni; rule identified, generator not executed",
+      "inputs_present": true,
+      "regenerated": false,
+      "remaining_gap": "Generation rule and inputs identified; output not regenerated, so byte-level generator reproducibility not asserted"
+    },
+    {
+      "file": "kernel/config_data.h",
+      "classification": "generated build output",
+      "origin": [
+        ".config",
+        "scripts/bin2c.c"
+      ],
+      "rule_file": "kernel/Makefile",
+      "sha256": "d4e560ca31319baefed8a753830110200ba320fbc6f0d80e08a0fba40468db77",
+      "evidence": "gzip -n -f -9 of .config then scripts/bin2c; compressed header decoded read-only",
+      "inputs_present": true,
+      "regenerated": false,
+      "remaining_gap": null,
+      "decoded_config_equals_a7_config": true
+    },
+    {
+      "file": "kernel/timeconst.h",
+      "classification": "generated build output",
+      "origin": [
+        "kernel/timeconst.pl"
+      ],
+      "rule_file": "kernel/Makefile",
+      "sha256": "d814142b226e3cfd806babebf1b7e76152252f696b838185907bd8d8b45bb63b",
+      "evidence": "perl kernel/timeconst.pl 200; CONFIG_HZ=200 and recorded .cmd agree",
+      "inputs_present": true,
+      "regenerated": false,
+      "remaining_gap": "Generation rule and inputs identified; output not regenerated, so byte-level generator reproducibility not asserted"
+    },
+    {
+      "file": "lib/crc32table.h",
+      "classification": "generated build output",
+      "origin": [
+        "lib/gen_crc32table.c",
+        "lib/crc32defs.h"
+      ],
+      "rule_file": "lib/Makefile",
+      "sha256": "e1d326018b177a019c1d3671ae5b8e112c4c5720e49cf9dd7b3a27901967d99f",
+      "evidence": "gen_crc32table; Makefile rule and generated header present; no generator execution",
+      "inputs_present": true,
+      "regenerated": false,
+      "remaining_gap": "Generation rule and inputs identified; output not regenerated, so byte-level generator reproducibility not asserted"
+    },
+    {
+      "file": "scripts/mod/elfconfig.h",
+      "classification": "generated build output",
+      "origin": [
+        "scripts/mod/mk_elfconfig.c",
+        "scripts/mod/empty.c"
+      ],
+      "rule_file": "scripts/mod/Makefile",
+      "sha256": "b541c4a321419cc035ae7bfc5ea1a76c87b8ece02da21857cc9daf36996fdd50",
+      "evidence": "mk_elfconfig reads empty.o; .cmd records it; tool not rerun",
+      "inputs_present": true,
+      "regenerated": false,
+      "remaining_gap": "Generation rule and inputs identified; output not regenerated, so byte-level generator reproducibility not asserted"
+    },
+    {
+      "file": "security/selinux/av_permissions.h",
+      "classification": "generated build output",
+      "origin": [
+        "scripts/selinux/genheaders/genheaders.c",
+        "security/selinux/include/classmap.h"
+      ],
+      "rule_file": "security/selinux/Makefile",
+      "sha256": "5c96857c6cdae93ce93a6013f0857764879951d752c2057f1439795f199f7ae2",
+      "evidence": "genheaders classmap inputs; paired output recorded in .flask.h.cmd",
+      "inputs_present": true,
+      "regenerated": false,
+      "remaining_gap": "Generation rule and inputs identified; output not regenerated, so byte-level generator reproducibility not asserted"
+    },
+    {
+      "file": "security/selinux/flask.h",
+      "classification": "generated build output",
+      "origin": [
+        "scripts/selinux/genheaders/genheaders.c",
+        "security/selinux/include/classmap.h"
+      ],
+      "rule_file": "security/selinux/Makefile",
+      "sha256": "f433e54ec788481dd594d7984824f3a91ab3ec11a052b3783112741c7f051c74",
+      "evidence": "genheaders paired output; .cmd and generated header agree",
+      "inputs_present": true,
+      "regenerated": false,
+      "remaining_gap": "Generation rule and inputs identified; output not regenerated, so byte-level generator reproducibility not asserted"
+    }
+  ],
+  "conclusion": "All twelve have identified origins: five exact shipped/copied matches and seven generated outputs. Generation records are not a fresh build or full corresponding-source compliance proof."
+}

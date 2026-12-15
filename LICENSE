@@ -1,0 +1,9 @@
+No blanket licence applies to all components.
+
+- Kernel diff/config/reference recipe: GPL-2.0-only, with original file-specific notices retained in the pinned source. See LICENSES/Linux-COPYING.
+- Android framework/camera and Launcher Java subset patches: existing Apache-2.0 and upstream notices. See LICENSES/Apache-2.0.txt and notices/.
+- Independent gralloc shim publication copies in src/gralloc/: Apache-2.0, owner authorised in R2, attribution vyslsrn; original source bytes follow the added notice.
+- Original documentation, test summaries, numeric-data presentation and charts: Creative Commons Attribution 4.0 International (CC BY 4.0), attribution vyslsrn / TeknoSvtn OS. See LICENSES/CC-BY-4.0.txt and https://creativecommons.org/licenses/by/4.0/ . Mark changes when adapting. These materials are offered without warranty under that licence.
+- Two historical test-pattern screenshots: owner confirmed publication rights/inclusion; no broader reuse licence is granted by this package. They are excluded from the CC BY grant above.
+
+Upstream notices, trademarks, proprietary software and excluded components are not relicensed. Source completeness and binary redistribution rights are not inferred from these grants. See docs/LICENSING.md.
