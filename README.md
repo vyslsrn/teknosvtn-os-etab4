@@ -4,9 +4,9 @@
 
 ### Android restoration and engineering for General Mobile e-tab4
 
-![scope: partial source-only](media/badge-scope.svg) ![reference: Android 7.1.2](media/badge-reference.svg) ![architecture: ARMv7](media/badge-architecture.svg) ![evidence: historical device tests](media/badge-evidence.svg) ![visibility: PRIVATE](media/badge-visibility.svg)
+![scope: partial source-only](media/badge-scope.svg) ![reference: Android 7.1.2](media/badge-reference.svg) ![architecture: ARMv7](media/badge-architecture.svg) ![evidence: historical device tests](media/badge-evidence.svg) ![release: source](media/badge-visibility.svg)
 
-A documented, unofficial **Android 7.1.2 / LineageOS 14.1** restoration project for **mehmet**, the Exynos 4412 / Mali-400 e-tab4 variant. The frozen **A11.1 personal build** is the historical physical-device reference. This private repository shares a **partial source and engineering documentation package**.
+A documented, unofficial **Android 7.1.2 / LineageOS 14.1** restoration project for **mehmet**, the Exynos 4412 / Mali-400 e-tab4 variant. The frozen **A11.1 personal build** is the historical physical-device reference. This repository shares a **partial source and engineering documentation package**.
 
 > **Scope:** source patches, selected independent code and historical evidence. This package cannot reproduce or install the complete ROM. It contains no flashable images, GApps, APK payloads, proprietary vendor binaries or signing keys. Android 7 and the recorded WebView 119 lack current security support; encryption is unsupported and Bluetooth is unavailable.
 
@@ -93,4 +93,4 @@ Android 7.1.2/WebView 119 are obsolete security baselines. Bluetooth and storage
 
 There is **no blanket licence**: kernel material retains GPLv2/per-file terms; selected Android/Launcher and independent shim code follow Apache-2.0; original documentation/test summaries/charts use CC BY 4.0. The two historical screenshots have a separate owner publication permission. Preserve [LICENSE](LICENSE), [NOTICE](NOTICE) and upstream credits.
 
-[Contribution and reporting guidance](CONTRIBUTING.md) · [Security policy](SECURITY.md). This is unofficial, has no current security-maintenance promise and is not endorsed by LineageOS, Google or General Mobile. The repository remains **PRIVATE**; the `v1.0-source` release is an **unpublished draft**. Public visibility and release publication require separate approval.
+[Contribution and reporting guidance](CONTRIBUTING.md) · [Security policy](SECURITY.md). This is unofficial, has no current security-maintenance promise and is not endorsed by LineageOS, Google or General Mobile. The [`v1.0-source` release](https://github.com/vyslsrn/teknosvtn-os-etab4/releases/tag/v1.0-source) shares this partial source and documentation scope; it is not an installation kit.

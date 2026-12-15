@@ -1,6 +1,6 @@
 # Historical test evidence
 
-[results.json](results.json) records reported measurements and their limitations. [stability-samples.csv](stability-samples.csv) is a numeric-only transformation of 191 historical mixed-use samples. These files were prepared locally without contacting the device. Original report hashes identify the private audit inputs; raw logs and screenshots are excluded. No new physical test, independent acceptance, or long-term security validation is implied.
+[results.json](results.json) records reported measurements and their limitations. [stability-samples.csv](stability-samples.csv) is a numeric-only transformation of 191 historical mixed-use samples. These files were prepared locally without contacting the device. Original report hashes identify the private audit inputs; raw logs and unreviewed screenshots are excluded; the explicitly approved historical test frames are linked from the repository README. No new physical test, independent acceptance, or long-term security validation is implied.
 
 The 918-second run reported zero crash/ANR/watchdog events. Five first-boot third-party ANRs and a separate Play background crash are outside that run and remain disclosed. Browser memory exceeded the original +10 MB criterion. Interrupted tests are not counted as passes. Video patterns can be simpler than real films. RGB565/ColorFade changes work around triggers and do not repair the proprietary Mali driver.
 

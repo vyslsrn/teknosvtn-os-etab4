@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0-source — review draft
+## v1.0-source — partial source release
 
 - Preserve the frozen A11.1 reference; no ROM changes or rebuild.
 - Prepare the cumulative A7 tracked kernel diff/config and five licensed framework/camera patches.
@@ -14,3 +14,8 @@
 - Document flag/property/codec/runtime prerequisites and separable source scope; add only Apache Java Launcher subset.
 - Add hardware/chronology, real test-pattern screenshots and three historical-data charts.
 - Correct reference oldnoconfig target and require disposable-checkout acknowledgement; no recipe execution.
+
+## Public source publication
+
+- Replace private/draft current-status wording with a neutral source-release badge and bilingual source-release text.
+- Preserve historical evidence, source scope, licence/attribution and all limitations; no new build or device test.

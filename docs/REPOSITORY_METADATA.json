@@ -21,5 +21,7 @@
   "owner": "vyslsrn",
   "exact_repository_confirmed": true,
   "repository": "teknosvtn-os-etab4",
-  "remote_created": true
+  "remote_created": true,
+  "publication_visibility": "public",
+  "release_tag": "v1.0-source"
 }

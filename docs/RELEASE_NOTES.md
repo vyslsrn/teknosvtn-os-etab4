@@ -4,7 +4,7 @@
 
 ## English
 
-TeknoSvtn OS 1.0 documents Android 7.1.2 / LineageOS 14.1 restoration for the General Mobile e-tab4 (mehmet, Exynos 4412, Mali-400). This draft shares partial source and engineering documentation, not a reproducible or installable complete ROM.
+TeknoSvtn OS 1.0 documents Android 7.1.2 / LineageOS 14.1 restoration for the General Mobile e-tab4 (mehmet, Exynos 4412, Mali-400). This release shares partial source and engineering documentation, not a reproducible or installable complete ROM.
 
 ### Included work
 - A7 tracked kernel diff/configuration and reference recipe, with generated/copied source origin records.
@@ -20,13 +20,13 @@ Five first-boot third-party ANRs and a Play background/JNI crash were observed s
 
 No ROM images, GApps, APKs, proprietary vendor binaries, signing keys, raw logs or private audit files are attached. Ambiguous device/setup-center/full Launcher assets remain excluded. Exact complete-ROM source/manifest/compiler reproduction is not claimed. Existing GPL/Apache notices remain; original documentation/summaries/charts use CC BY 4.0; screenshots retain separate publication permission.
 
-**Unpublished draft in a PRIVATE repository. Public visibility and release publication require separate owner approval.**
+**Partial source and engineering documentation release. Complete-ROM reproducibility and installability are not claimed.**
 
 ---
 
 ## Türkçe
 
-TeknoSvtn OS 1.0, General Mobile e-tab4 (mehmet, Exynos 4412, Mali-400) için Android 7.1.2 / LineageOS 14.1 restorasyonunu belgeler. Bu taslak kısmi kaynak ve mühendislik belgelerini paylaşır; yeniden üretilebilir veya kurulabilir tam ROM değildir.
+TeknoSvtn OS 1.0, General Mobile e-tab4 (mehmet, Exynos 4412, Mali-400) için Android 7.1.2 / LineageOS 14.1 restorasyonunu belgeler. Bu sürüm kısmi kaynak ve mühendislik belgelerini paylaşır; yeniden üretilebilir veya kurulabilir tam ROM değildir.
 
 ### Dahil çalışma
 - A7 izlenen çekirdek farkı/yapılandırması ve referans tarif; üretilmiş/kopya kaynak köken kayıtları.
@@ -42,4 +42,4 @@ Beş ilk-açılış üçüncü taraf ANR'si ve Play arka plan/JNI çökmesi ayr�
 
 ROM imajı, GApps, APK, tescilli üretici ikilisi, imza anahtarı, ham log ve özel denetim dosyası eklenmedi. Belirsiz cihaz/Kurulum Merkezi/tam Launcher varlıkları hariçtir. Kesin tam-ROM kaynak/manifest/derleyici yeniden üretimi iddia edilmez. Mevcut GPL/Apache bildirimleri korunur; özgün belge/özet/grafikler CC BY 4.0, ekran kareleri ayrı yayın izni kapsamındadır.
 
-**PRIVATE depoda yayımlanmamış taslak. Herkese açma ve release yayını ayrı sahip onayı ister.**
+**Kısmi kaynak ve mühendislik belgeleri sürümü. Tam ROM yeniden üretilebilirliği veya kurulabilirliği iddia edilmez.**

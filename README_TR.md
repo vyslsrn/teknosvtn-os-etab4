@@ -4,9 +4,9 @@
 
 ### General Mobile e-tab4 için Android restorasyonu ve mühendislik çalışması
 
-![scope: partial source-only](media/badge-scope.svg) ![reference: Android 7.1.2](media/badge-reference.svg) ![architecture: ARMv7](media/badge-architecture.svg) ![evidence: historical device tests](media/badge-evidence.svg) ![visibility: PRIVATE](media/badge-visibility.svg)
+![scope: partial source-only](media/badge-scope.svg) ![reference: Android 7.1.2](media/badge-reference.svg) ![architecture: ARMv7](media/badge-architecture.svg) ![evidence: historical device tests](media/badge-evidence.svg) ![release: source](media/badge-visibility.svg)
 
-**mehmet**, Exynos 4412 / Mali-400 e-tab4 varyantı için belgelenmiş, resmi olmayan **Android 7.1.2 / LineageOS 14.1** restorasyon projesidir. Dondurulmuş **A11.1 kişisel derlemesi**, geçmiş fiziksel cihaz testlerinin referansıdır. Bu özel depo **kısmi kaynak ve mühendislik belgeleri** paylaşır.
+**mehmet**, Exynos 4412 / Mali-400 e-tab4 varyantı için belgelenmiş, resmi olmayan **Android 7.1.2 / LineageOS 14.1** restorasyon projesidir. Dondurulmuş **A11.1 kişisel derlemesi**, geçmiş fiziksel cihaz testlerinin referansıdır. Bu depo **kısmi kaynak ve mühendislik belgeleri** paylaşır.
 
 > **Kapsam:** kaynak yamaları, seçilmiş bağımsız kod ve geçmiş kanıtlar. Paket tam ROM'u yeniden üretmeye veya kurmaya yetmez. Flash edilebilir imaj, GApps, APK yükleri, tescilli üretici ikilileri ve imza anahtarları içermez. Android 7 ve kayıtlardaki WebView 119 güncel güvenlik desteği almaz; şifreleme desteklenmez, Bluetooth çalışmaz.
 
@@ -93,4 +93,4 @@ Android 7.1.2/WebView 119 eski güvenlik tabanlarıdır. Bluetooth ve depolama �
 
 **Tek genel lisans yoktur:** çekirdek GPLv2/dosya bazlı şartları korur; seçili Android/Launcher ve bağımsız katman kodu Apache-2.0; özgün belge/test özeti/grafikler CC BY 4.0 kapsamındadır. İki geçmiş ekran karesi için ayrı sahip yayın izni vardır. [LICENSE](LICENSE), [NOTICE](NOTICE) ve upstream atıfları korunmalıdır.
 
-[Katkı ve hata raporu](CONTRIBUTING.md) · [Güvenlik politikası](SECURITY.md). Proje resmî değildir, güncel güvenlik bakım taahhüdü yoktur; LineageOS, Google veya General Mobile tarafından onaylanmaz. Depo **PRIVATE** kalır; `v1.0-source` release **yayımlanmamış taslaktır**. Herkese açma ve release yayını ayrı onay ister.
+[Katkı ve hata raporu](CONTRIBUTING.md) · [Güvenlik politikası](SECURITY.md). Proje resmî değildir, güncel güvenlik bakım taahhüdü yoktur; LineageOS, Google veya General Mobile tarafından onaylanmaz. [`v1.0-source` sürümü](https://github.com/vyslsrn/teknosvtn-os-etab4/releases/tag/v1.0-source) bu kısmi kaynak ve belge kapsamını paylaşır; kurulum kiti değildir.
